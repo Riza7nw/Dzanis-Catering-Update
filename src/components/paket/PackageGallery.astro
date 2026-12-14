@@ -7,6 +7,12 @@ interface Props {
 }
 
 const { paket } = Astro.props;
+const hasResponsiveVariant = /^\/images\/menu\/(hero-nasi-kotak|paket-20k|paket-23k|paket-25k|paket-28k)\.webp$/.test(
+  paket.foto,
+);
+const fotoSrcset = hasResponsiveVariant
+  ? `${paket.foto.replace(".webp", "-640w.webp")} 640w, ${paket.foto} 1200w`
+  : undefined;
 ---
 
 <!-- 2. Main Photo Card (Mobile: 2nd / Desktop: Left Column Row 1) -->
@@ -14,11 +20,13 @@ const { paket } = Astro.props;
   <div class="relative aspect-[16/10] sm:aspect-[4/3] w-full overflow-hidden rounded-3xl border border-neutral-200/80 bg-surface shadow-sm">
     <img
       src={paket.foto}
+      srcset={fotoSrcset}
+      sizes={fotoSrcset ? "(max-width: 1023px) 92vw, 480px" : undefined}
       alt={formatNamaPaket(paket.fotoAlt || paket.nama)}
       loading="eager"
       fetchpriority="high"
-      width="600"
-      height="450"
+      width="1200"
+      height="900"
       decoding="async"
       class="h-full w-full object-cover"
     />

@@ -225,7 +225,7 @@ export const DAFTAR_PAKET: Paket[] = [
       "Air Mineral Cup",
       "Sendok, Tusuk Gigi & Tisu Steril",
     ],
-    foto: "/images/menu/paket-25k.webp",
+    foto: "/images/menu/paket-28k.webp",
     fotoAlt: "Paket nasi kotak ayam kampung Dzanis Catering Majalengka & Ciayumajakuning",
     // Menu selection: 1 Main Menu, 2-3 Side Dishes dari POOL_LAUK_25K_28K
     canSelectMainMenu: true,

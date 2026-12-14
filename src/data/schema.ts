@@ -10,6 +10,8 @@ export {
   generateFoodEstablishmentSchema,
   generateProductSchema,
   generateSnackBoxProductSchema,
+  generatePrasmananServiceSchema,
+  generateCertificatePageSchema,
   generateFaqSchema,
   generateBreadcrumbSchema,
   type BreadcrumbItem,

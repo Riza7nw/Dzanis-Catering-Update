@@ -1,10 +1,14 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
 import { DAFTAR_PAKET } from '../src/data/paket.ts';
 import {
   MAX_SHIPPING_FEE_IDR,
+  generateCertificatePageSchema,
   generateFaqSchema,
   generateFoodEstablishmentSchema,
+  generatePrasmananServiceSchema,
   generateProductSchema,
   generateSnackBoxProductSchema,
   getOfferValidityDates,
@@ -49,11 +53,18 @@ test('generateProductSchema includes Merchant Listing offer fields without fake 
   assert.equal('aggregateRating' in schema, false);
 });
 
-test('generateFoodEstablishmentSchema uses dynamic offer validity dates across menu offers', () => {
+test('generateFoodEstablishmentSchema uses official Schema.org types, complete PostalAddress, E-E-A-T credentials, and dynamic validity dates', () => {
   const schema = generateFoodEstablishmentSchema();
   const currentYear = new Date().getFullYear();
   const expectedValidFrom = `${currentYear}-01-01`;
   const expectedValidUntil = `${currentYear + 1}-12-31`;
+
+  assert.deepEqual(schema['@type'], ['FoodEstablishment', 'LocalBusiness']);
+  assert.ok(schema.address.streetAddress.includes('Majalengka'));
+  assert.equal(schema.address.postalCode, '45411');
+  assert.equal(schema.areaServed[0].name, 'Kabupaten Majalengka');
+  assert.ok(Array.isArray(schema.hasCredential) && schema.hasCredential.length >= 3);
+  assert.ok(schema.image.every((img: string) => !img.endsWith('.jpg')), 'Schema images must use optimized WebP/PNG');
 
   const nasiKotakItems = schema.hasMenu.hasMenuSection[0].hasMenuItem;
   assert.ok(nasiKotakItems.length > 0);
@@ -81,11 +92,11 @@ test('getOfferValidityDates rolls validity window forward dynamically by year', 
   });
 });
 
-test('generateFaqSchema emits valid FAQPage JSON-LD from FAQ SSOT', () => {
+test('generateFaqSchema emits valid FAQPage JSON-LD with enriched local & B2B FAQs', () => {
   const schema = generateFaqSchema();
   assert.equal(schema['@type'], 'FAQPage');
   assert.ok(Array.isArray(schema.mainEntity));
-  assert.ok(schema.mainEntity.length >= 4);
+  assert.ok(schema.mainEntity.length >= 7);
   for (const q of schema.mainEntity) {
     assert.equal(q['@type'], 'Question');
     assert.ok(q.name.length > 0);
@@ -94,13 +105,27 @@ test('generateFaqSchema emits valid FAQPage JSON-LD from FAQ SSOT', () => {
   }
 });
 
-test('generateSnackBoxProductSchema emits compliant Product offer without fake reviews', () => {
-  const schema = generateSnackBoxProductSchema();
-  assert.equal(schema['@type'], 'Product');
-  assert.equal(schema.offers.url, 'https://dzaniscatering.web.id/rakit-snack-box/');
-  assert.equal(schema.offers.seller['@id'], 'https://dzaniscatering.web.id/#organization');
-  assert.equal('review' in schema, false);
-  assert.equal('aggregateRating' in schema, false);
+test('generateSnackBoxProductSchema, generatePrasmananServiceSchema, and generateCertificatePageSchema emit compliant schemas', () => {
+  const snackSchema = generateSnackBoxProductSchema();
+  assert.equal(snackSchema['@type'], 'Product');
+  assert.equal(snackSchema.offers.url, 'https://dzaniscatering.web.id/rakit-snack-box/');
+  assert.equal(snackSchema.offers.seller['@id'], 'https://dzaniscatering.web.id/#organization');
+  assert.ok(snackSchema.image[0].endsWith('/images/menu/og-snack-box.webp'));
+  assert.equal('review' in snackSchema, false);
+  assert.equal('aggregateRating' in snackSchema, false);
+
+  const prasmananSchema = generatePrasmananServiceSchema();
+  assert.equal(prasmananSchema['@type'], 'Service');
+  assert.equal(prasmananSchema.url, 'https://dzaniscatering.web.id/prasmanan/');
+  assert.equal(prasmananSchema.provider['@id'], 'https://dzaniscatering.web.id/#organization');
+  assert.equal(prasmananSchema.areaServed[0].name, 'Kabupaten Majalengka');
+  assert.equal(prasmananSchema.offers.price, 45000);
+  assert.equal(prasmananSchema.offers.eligibleQuantity.minValue, 50);
+
+  const certPageSchema = generateCertificatePageSchema();
+  assert.equal(certPageSchema['@type'], 'AboutPage');
+  assert.equal(certPageSchema.url, 'https://dzaniscatering.web.id/sertifikat/');
+  assert.equal(certPageSchema.mainEntity['@id'], 'https://dzaniscatering.web.id/#organization');
 });
 
 test('generateProductSchema preserves external https image URLs without double-origin prefix', () => {
@@ -114,4 +139,24 @@ test('generateProductSchema preserves external https image URLs without double-o
 
   const foodSchema = generateFoodEstablishmentSchema(undefined, [customPkg]);
   assert.equal(foodSchema.hasMenu.hasMenuSection[0].hasMenuItem[0].image, externalPhotoUrl);
+});
+
+test('SEO asset & built output hygiene: lightweight vector favicon, trailing-slash canonicals, and /prasmanan/ in sitemap', () => {
+  const faviconPath = path.resolve('public/favicon.svg');
+  const faviconSize = fs.statSync(faviconPath).size;
+  assert.ok(faviconSize < 5000, `favicon.svg must be < 5KB pure vector SVG, got ${faviconSize} bytes`);
+  const faviconSvg = fs.readFileSync(faviconPath, 'utf8');
+  assert.doesNotMatch(faviconSvg, /data:image\/png;base64/i, 'favicon.svg must not embed heavy base64 raster');
+
+  const distDir = path.resolve('dist');
+  if (fs.existsSync(distDir)) {
+    const sitemapXml = fs.readFileSync(path.join(distDir, 'sitemap-0.xml'), 'utf8');
+    assert.match(sitemapXml, /https:\/\/dzaniscatering\.web\.id\/prasmanan\//);
+    assert.match(sitemapXml, /https:\/\/dzaniscatering\.web\.id\/rakit-snack-box\//);
+    assert.match(sitemapXml, /https:\/\/dzaniscatering\.web\.id\/sertifikat\//);
+
+    const prasmananHtml = fs.readFileSync(path.join(distDir, 'prasmanan/index.html'), 'utf8');
+    assert.match(prasmananHtml, /rel="canonical" href="https:\/\/dzaniscatering\.web\.id\/prasmanan\/"/);
+    assert.match(prasmananHtml, /og:image:width/);
+  }
 });

@@ -88,7 +88,7 @@ test('SSOT DAFTAR_PAKET: contains exactly 4 packages with correct properties', (
   assert.equal(p28k.sideDishesSelectMin, 2);
   assert.equal(p28k.sideDishesSelectMax, 3);
   assert.deepEqual(p28k.selectableSideDishes, POOL_LAUK_25K_28K);
-  assert.equal(p28k.foto, '/images/menu/paket-25k.webp');
+  assert.equal(p28k.foto, '/images/menu/paket-28k.webp');
   assert.equal(p28k.fotoAlt, 'Paket nasi kotak ayam kampung Dzanis Catering Majalengka & Ciayumajakuning');
 });
 
@@ -204,7 +204,7 @@ test('ACL menuService normalizePackage: preserves minOrderWeekend and maxOrder f
   assert.equal(normalized.minOrder, 20);
   assert.equal(normalized.minOrderWeekend, 40);
   assert.equal(normalized.maxOrder, 500);
-  assert.equal(normalized.foto, '/images/menu/paket-25k.webp');
+  assert.equal(normalized.foto, '/images/menu/paket-28k.webp');
   assert.equal(normalized.sideDishesSelectMin, 2);
   assert.equal(normalized.sideDishesSelectMax, 3);
 });

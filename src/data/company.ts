@@ -60,7 +60,7 @@ export const company: Company = {
   brandName: "Dzanis Catering",
   logo: "/images/brand/dzanis-logo.png",
   logoLight: "/images/brand/dzanis-logo-light.png",
-  mark: "/images/brand/dzanis-mark.png",
+  mark: "/images/brand/dzanis-mark.webp",
   tagline: "Jasa Catering Majalengka & Katering Ciayumajakuning",
   description:
     "Jasa catering Majalengka & Ciayumajakuning bersertifikat Halal BPJPH & SLHS. Sedia nasi box mulai Rp20.000, prasmanan acara, snack box & tumpeng.",

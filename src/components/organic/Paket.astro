@@ -94,6 +94,12 @@ const menuKatalog = await getMenuCatalog();
             foto += (foto.includes('?') ? '&' : '?') + 'ngrok-skip-browser-warning=true';
           }
           const fotoAlt = formatNamaPaket(paket.alt || paket.fotoAlt || rawNama);
+          const hasResponsiveVariant = /^\/images\/menu\/(hero-nasi-kotak|paket-20k|paket-23k|paket-25k|paket-28k)\.webp$/.test(
+            foto,
+          );
+          const fotoSrcset = hasResponsiveVariant
+            ? `${foto.replace('.webp', '-640w.webp')} 640w, ${foto} 1200w`
+            : undefined;
           const deskripsi = paket.deskripsi || paket.deskripsiSingkat || paket.deskripsi_singkat || paket.description || '';
           const isPopular = (paket as any).isPopular || (paket as any).is_popular || (paket as any).populer;
           const badge = (paket as any).badge || (isPopular ? 'FAVORIT' : ((paket as any).category ? (paket as any).category : null));
@@ -118,10 +124,12 @@ const menuKatalog = await getMenuCatalog();
             <div class="relative aspect-[16/10] w-full overflow-hidden bg-surface">
               <img
                 src={foto}
+                srcset={fotoSrcset}
+                sizes={fotoSrcset ? "(max-width: 767px) 90vw, (max-width: 1023px) 46vw, 380px" : undefined}
                 alt={fotoAlt}
                 loading="lazy"
-                width="600"
-                height="450"
+                width="640"
+                height="480"
                 decoding="async"
                 draggable="false"
                 class="h-full w-full object-cover transition-transform duration-300 hover:scale-105 pointer-events-none select-none"
@@ -763,7 +771,7 @@ const menuKatalog = await getMenuCatalog();
                 <!-- Actions -->
                 <div class="mt-auto pt-3 border-t border-neutral-100">
                   <a
-                    href="/paket/${slug}"
+                    href="/paket/${slug}/"
                     aria-label="Detail Lengkap ${nama}"
                     class="block w-full text-center py-2.5 px-4 rounded-full border border-[#C04A27] text-[#C04A27] text-xs font-semibold hover:bg-orange-50 transition"
                   >
