@@ -55,16 +55,16 @@
   --color-wa-gelap: #1da851;
 
   --font-sans: 'Plus Jakarta Sans Variable', sans-serif;
-  --font-heading: 'Bricolage Grotesque', var(--font-bricolage), "Trebuchet MS", sans-serif;
+  --font-heading: 'Plus Jakarta Sans Variable', var(--font-sans), system-ui, -apple-system, sans-serif;
   --font-body: 'Plus Jakarta Sans Variable', var(--font-sans), system-ui, -apple-system, sans-serif;
-  --font-bricolage: 'Bricolage Grotesque', "Trebuchet MS", sans-serif;
+  --font-bricolage: 'Plus Jakarta Sans Variable', system-ui, -apple-system, sans-serif;
   --font-instrument: 'Plus Jakarta Sans Variable', system-ui, -apple-system, sans-serif;
 }
 
 :root {
   --font-sans: 'Plus Jakarta Sans Variable', sans-serif;
   --font-body: 'Plus Jakarta Sans Variable', var(--font-sans), system-ui, -apple-system, sans-serif;
-  --font-bricolage: 'Bricolage Grotesque', "Trebuchet MS", sans-serif;
+  --font-bricolage: 'Plus Jakarta Sans Variable', system-ui, -apple-system, sans-serif;
   --font-instrument: 'Plus Jakarta Sans Variable', system-ui, -apple-system, sans-serif;
 
   /* Skala jarak — basis 4px, melebar di ujung atas supaya seksi bernapas.

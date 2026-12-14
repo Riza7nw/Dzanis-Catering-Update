@@ -19,7 +19,9 @@ const breadcrumbSchema = generateBreadcrumbSchema([
 <BaseLayout
   title={title}
   description={description}
-  image="/images/menu/snack-kue-sus.webp"
+  image="/images/menu/og-snack-box.webp"
+  imageAlt="Paket Snack Box Custom Halal Dzanis Catering Majalengka & Ciayumajakuning"
+  ogType="product"
   schema={[snackProductSchema, breadcrumbSchema]}
 >
   <Navbar />
@@ -41,10 +43,39 @@ const breadcrumbSchema = generateBreadcrumbSchema([
 
     <RakitSnackBox />
 
+    <!-- Panduan & Ringkasan Kategori Snack Box Lokal (SSR Crawlability untuk Seluruh Kategori) -->
+    <section
+      aria-label="Informasi Pilihan Kategori Snack Box Majalengka"
+      class="mx-auto max-w-[1280px] w-full min-w-0 px-[var(--space-4)] lg:px-14 mt-8 sm:mt-12"
+    >
+      <div class="rounded-2xl border border-neutral-200/90 bg-bg p-5 sm:p-8 shadow-2xs">
+        <h2 class="font-heading text-lg sm:text-2xl font-bold text-neutral-900">
+          Pilihan Kue Basah, Pastry &amp; Jajanan Pasar Segar untuk Acara di Majalengka
+        </h2>
+        <p class="mt-2 text-sm text-neutral-700 leading-relaxed max-w-3xl">
+          Setiap pesanan snack box Dzanis Catering dibuat segar di hari pengantaran dengan sertifikasi Halal BPJPH &amp; SLHS Dinas Kesehatan Majalengka—cocok untuk <em>coffee break</em> rapat dinas, seminar, pengajian, arisan, hingga syukuran keluarga di Kabupaten Majalengka, Cirebon, Indramayu, dan Kuningan.
+        </p>
+        <div class="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs sm:text-sm text-neutral-800">
+          <div class="rounded-xl bg-surface/60 border border-divider/70 p-3.5">
+            <h3 class="font-heading font-bold text-neutral-900 mb-1">Kue Tradisional &amp; Jajan Pasar</h3>
+            <p class="text-neutral-700 leading-relaxed">Putu ayu pandan, lemper ayam, klepon, kue lumpur, dadar gulung, dan aneka kue basah tradisional higienis.</p>
+          </div>
+          <div class="rounded-xl bg-surface/60 border border-divider/70 p-3.5">
+            <h3 class="font-heading font-bold text-neutral-900 mb-1">Menu Gurih, Puff &amp; Pastry</h3>
+            <p class="text-neutral-700 leading-relaxed">Risoles ragout/mayo, pastel renyah, kue sus vla vanila, sosis solo, tahu bakso, serta roti &amp; puff hangat.</p>
+          </div>
+          <div class="rounded-xl bg-surface/60 border border-divider/70 p-3.5">
+            <h3 class="font-heading font-bold text-neutral-900 mb-1">Aneka Bolu, Cake &amp; Puding</h3>
+            <p class="text-neutral-700 leading-relaxed">Bolu gulung lembut, brownies panggang/kukus, caramel cake, serta puding buah segar dalam kemasan cup rapi.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- Rekomendasi Kontekstual: Menu Nasi Kotak / Makan Utama -->
-    <div class="mx-auto max-w-[1280px] px-[var(--space-4)] lg:px-14 mt-8 sm:mt-12">
+    <div class="mx-auto max-w-[1280px] w-full min-w-0 px-[var(--space-4)] lg:px-14 mt-6 sm:mt-8">
       <aside aria-label="Rekomendasi Menu Utama" class="rounded-2xl border border-neutral-200/90 bg-surface/50 p-6 sm:p-8 text-center sm:text-left flex flex-col sm:flex-row items-center justify-between gap-4 sm:gap-6 shadow-2xs">
-        <div>
+        <div class="min-w-0">
           <span class="inline-block px-2.5 py-0.5 rounded-full bg-accent/10 text-accent text-xs font-bold uppercase tracking-wider mb-1.5">
             Menu Utama Acara
           </span>
@@ -52,16 +83,25 @@ const breadcrumbSchema = generateBreadcrumbSchema([
             Mencari Paket Nasi Kotak atau Prasmanan Lengkap?
           </h2>
           <p class="text-sm text-neutral-600 mt-1 max-w-xl">
-            Sedia aneka paket nasi kotak higienis mulai Rp20.000 dengan menu ayam serundeng, rolade daging, dan lauk tradisional khas Majalengka.
+            Sedia aneka paket nasi kotak higienis mulai Rp20.000 serta layanan prasmanan &amp; nasi tumpeng khas Majalengka.
           </p>
         </div>
-        <a
-          href="/#paket"
-          class="btn btn-secondary min-h-[44px] text-xs font-semibold px-5 shrink-0 whitespace-nowrap inline-flex items-center gap-1.5"
-        >
-          <span>Lihat Paket Nasi Kotak</span>
-          <span aria-hidden="true">&rarr;</span>
-        </a>
+        <div class="flex flex-wrap items-center justify-center gap-2.5 shrink-0">
+          <a
+            href="/#paket"
+            class="btn btn-secondary min-h-[44px] text-xs font-semibold px-5 whitespace-nowrap inline-flex items-center gap-1.5"
+          >
+            <span>Paket Nasi Kotak</span>
+            <span aria-hidden="true">&rarr;</span>
+          </a>
+          <a
+            href="/prasmanan/"
+            class="btn btn-secondary min-h-[44px] text-xs font-semibold px-5 whitespace-nowrap inline-flex items-center gap-1.5"
+          >
+            <span>Prasmanan &amp; Tumpeng</span>
+            <span aria-hidden="true">&rarr;</span>
+          </a>
+        </div>
       </aside>
     </div>
   </main>

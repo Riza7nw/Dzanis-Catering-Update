@@ -13,6 +13,13 @@ interface Props {
   schema?: Record<string, unknown> | Record<string, unknown>[];
   useTransitions?: boolean;
   image?: string;
+  imageWidth?: number;
+  imageHeight?: number;
+  imageAlt?: string;
+  ogType?: "website" | "product";
+  preloadImage?: string;
+  preloadImageSrcset?: string;
+  preloadImageSizes?: string;
   canonicalUrl?: string;
   noindex?: boolean;
 }
@@ -23,6 +30,13 @@ const {
   schema,
   useTransitions = true,
   image = "/images/menu/hero-nasi-kotak.webp",
+  imageWidth = 1200,
+  imageHeight = 900,
+  imageAlt,
+  ogType = "website",
+  preloadImage,
+  preloadImageSrcset,
+  preloadImageSizes,
   canonicalUrl,
   noindex = false,
 } = Astro.props;
@@ -34,13 +48,24 @@ const enableLiveSync =
 const siteUrl = Astro.site
   ? Astro.site.toString().replace(/\/$/, "")
   : "https://dzaniscatering.web.id";
+const rawPathname = Astro.url.pathname || "/";
+const normalizedPathname =
+  rawPathname === "/" || /\.[a-z0-9]+$/i.test(rawPathname)
+    ? rawPathname
+    : `${rawPathname.replace(/\/+$/, "")}/`;
 const currentUrl =
-  canonicalUrl || new URL(Astro.url.pathname, siteUrl).toString();
+  canonicalUrl || new URL(normalizedPathname, siteUrl).toString();
 const ogImageUrl = image.startsWith("http")
   ? image
   : `${siteUrl}${image.startsWith("/") ? "" : "/"}${image}`;
+const ogImageAltText = imageAlt || title;
+const ogImageMime = ogImageUrl.endsWith(".png")
+  ? "image/png"
+  : ogImageUrl.endsWith(".jpg") || ogImageUrl.endsWith(".jpeg")
+    ? "image/jpeg"
+    : "image/webp";
 
-const isHomePage = Astro.url.pathname === "/" || Astro.url.pathname === "";
+const isHomePage = normalizedPathname === "/";
 const hasWebSiteSchema = Array.isArray(schema)
   ? schema.some(
       (item) => (item as Record<string, unknown>)?.["@type"] === "WebSite",
@@ -57,9 +82,10 @@ const shouldRenderWebSiteSchema = isHomePage && !hasWebSiteSchema;
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#fffcf6" />
 
-    <!-- Google Favicon & Touch Icons -->
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <!-- Google Search Compliant Favicon & App Icons (48px multiples prioritized) -->
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
     <link
       rel="icon"
@@ -67,12 +93,17 @@ const shouldRenderWebSiteSchema = isHomePage && !hasWebSiteSchema;
       sizes="192x192"
       href="/favicon-192x192.png"
     />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-    <link rel="shortcut icon" href="/favicon.ico" />
+    <link rel="manifest" href="/site.webmanifest" />
 
-    <!-- Application / Branding Metadata -->
+    <!-- Application & Local Geotargeting Metadata (Majalengka Primary) -->
     <meta name="application-name" content="Dzanis Catering" />
     <meta name="apple-mobile-web-app-title" content="Dzanis Catering" />
+    <meta name="geo.region" content="ID-JB" />
+    <meta name="geo.placename" content="Majalengka, Jawa Barat" />
+    <meta name="geo.position" content="-6.8361;108.2277" />
+    <meta name="ICBM" content="-6.8361, 108.2277" />
 
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
@@ -80,18 +111,38 @@ const shouldRenderWebSiteSchema = isHomePage && !hasWebSiteSchema;
     {noindex ? (
       <meta name="robots" content="noindex, nofollow" />
     ) : (
-      <link rel="canonical" href={currentUrl} />
+      <>
+        <meta
+          name="robots"
+          content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+        />
+        <link rel="canonical" href={currentUrl} />
+      </>
     )}
 
-    <!-- Open Graph / Facebook -->
-    <meta property="og:type" content="website" />
+    {preloadImage && (
+      <link
+        rel="preload"
+        as="image"
+        href={preloadImage}
+        imagesrcset={preloadImageSrcset}
+        imagesizes={preloadImageSizes}
+        fetchpriority="high"
+      />
+    )}
+
+    <!-- Open Graph / Facebook / WhatsApp -->
+    <meta property="og:type" content={ogType} />
     <meta property="og:locale" content="id_ID" />
     <meta property="og:site_name" content={company.name} />
     <meta property="og:url" content={currentUrl} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={ogImageUrl} />
-    <meta property="og:image:alt" content={title} />
+    <meta property="og:image:type" content={ogImageMime} />
+    <meta property="og:image:width" content={String(imageWidth)} />
+    <meta property="og:image:height" content={String(imageHeight)} />
+    <meta property="og:image:alt" content={ogImageAltText} />
 
     <!-- Twitter Cards -->
     <meta name="twitter:card" content="summary_large_image" />
@@ -99,7 +150,7 @@ const shouldRenderWebSiteSchema = isHomePage && !hasWebSiteSchema;
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImageUrl} />
-    <meta name="twitter:image:alt" content={title} />
+    <meta name="twitter:image:alt" content={ogImageAltText} />
     {useTransitions && <ClientRouter />}
 
     <!-- Feature Flag: Client-Side Backend Live Sync (Default: false / Zero-Wake) -->

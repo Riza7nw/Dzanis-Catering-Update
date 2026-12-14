@@ -131,6 +131,8 @@ const defaultSideDishes =
   title={pageTitle}
   description={pageDescription}
   image={activePaket.foto}
+  imageAlt={formatNamaPaket(activePaket.fotoAlt || activePaket.nama)}
+  ogType="product"
   schema={[productSchema, breadcrumbSchema]}
   useTransitions={true}
 >

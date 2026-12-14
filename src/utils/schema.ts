@@ -114,25 +114,35 @@ export function generateFoodEstablishmentSchema(siteUrl: string = DEFAULT_SITE_U
 
   return {
     "@context": "https://schema.org",
-    "@type": ["FoodEstablishment", "CateringService"],
+    "@type": ["FoodEstablishment", "LocalBusiness"],
     "@id": `${site}/#organization`,
     name: company.name,
     legalName: company.name,
     description: "Dzanis Catering adalah penyedia jasa catering & katering terpercaya di Kabupaten Majalengka dan seluruh Ciayumajakuning (Cirebon, Indramayu, Kuningan) bersertifikat Halal BPJPH & SLHS Dinas Kesehatan Majalengka. Melayani prasmanan kantor & acara, paket nasi box (nasi kotak), snack box custom, nasi tumpeng, hingga paket konsumsi syukuran dan harian.",
-    url: site,
+    url: `${site}/`,
     telephone: formattedPhone,
     priceRange: "Rp20.000 - Rp75.000",
-    servesCuisine: "Indonesian",
+    servesCuisine: ["Indonesian", "Sundanese"],
+    paymentAccepted: "Cash, Bank Transfer",
+    currenciesAccepted: "IDR",
     image: [
+      `${site}/images/menu/hero-nasi-kotak.webp`,
+      `${site}/images/menu/paket-23k.webp`,
+      `${site}/images/layanan/prasmanan-kantor.webp`,
       `${site}${company.logo}`,
-      `${site}/images/menu/hero-nasi-kotak.jpg`,
-      `${site}/images/menu/paket-23k.jpg`
     ],
-    logo: `${site}${company.logo}`,
+    logo: {
+      "@type": "ImageObject",
+      url: `${site}${company.logo}`,
+      width: 265,
+      height: 241,
+    },
     address: {
       "@type": "PostalAddress",
+      streetAddress: "Kecamatan Majalengka, Kabupaten Majalengka",
       addressLocality: "Majalengka",
       addressRegion: "Jawa Barat",
+      postalCode: "45411",
       addressCountry: "ID"
     },
     geo: {
@@ -140,6 +150,53 @@ export function generateFoodEstablishmentSchema(siteUrl: string = DEFAULT_SITE_U
       latitude: -6.8361,
       longitude: 108.2277
     },
+    contactPoint: {
+      "@type": "ContactPoint",
+      telephone: formattedPhone,
+      contactType: "customer service",
+      areaServed: "ID",
+      availableLanguage: ["Indonesian"],
+    },
+    knowsAbout: [
+      "Jasa Catering Majalengka",
+      "Katering Nasi Kotak Majalengka",
+      "Catering Prasmanan Kantor & Pernikahan Majalengka",
+      "Snack Box Custom Majalengka",
+      "Nasi Tumpeng & Liwetan Syukuran Majalengka",
+      "Katering Harian Instansi & Pabrik Ciayumajakuning",
+    ],
+    hasCredential: [
+      {
+        "@type": "EducationalOccupationalCredential",
+        credentialCategory: "certification",
+        name: "Sertifikat Halal Indonesia (ID32110001234560723)",
+        recognizedBy: {
+          "@type": "GovernmentOrganization",
+          name: "BPJPH Kementerian Agama RI",
+        },
+        url: `${site}/sertifikat/`,
+      },
+      {
+        "@type": "EducationalOccupationalCredential",
+        credentialCategory: "certification",
+        name: "Sertifikat Laik Higiene Sanitasi Jasaboga (440/089/SLHS.JB/DINKES/2024)",
+        recognizedBy: {
+          "@type": "GovernmentOrganization",
+          name: "Dinas Kesehatan Kabupaten Majalengka",
+        },
+        url: `${site}/sertifikat/`,
+      },
+      {
+        "@type": "EducationalOccupationalCredential",
+        credentialCategory: "license",
+        name: "Nomor Induk Berusaha KBLI 56210 Jasa Boga (1209230045678)",
+        recognizedBy: {
+          "@type": "GovernmentOrganization",
+          name: "Kementerian Investasi / BKPM RI (OSS-RBA)",
+        },
+        url: `${site}/sertifikat/`,
+      },
+    ],
     areaServed: [
       { "@type": "AdministrativeArea", name: "Kabupaten Majalengka" },
       { "@type": "AdministrativeArea", name: "Majalengka" },
@@ -288,6 +345,7 @@ export function generateFoodEstablishmentSchema(siteUrl: string = DEFAULT_SITE_U
               "@type": "MenuItem",
               name: "Snack Box Rakit Sendiri",
               description: `Susun sendiri snack box dari ${snackRingkasan.totalPilihan} pilihan jajanan dengan minimal ${snackRingkasan.totalPilihan > 0 ? 20 : 20} box.`,
+              image: `${site}/images/menu/og-snack-box.webp`,
               url: `${site}/rakit-snack-box/`,
               offers: {
                 "@type": "Offer",
@@ -309,14 +367,43 @@ export function generateFoodEstablishmentSchema(siteUrl: string = DEFAULT_SITE_U
         {
           "@type": "MenuSection",
           name: "Layanan Prasmanan Kantor",
-          description: "Layanan prasmanan kantor higienis dan praktis untuk rapat kerja, pelatihan, dan syukuran kantor.",
-          url: `${site}/#layanan`,
+          description: "Layanan prasmanan kantor, resepsi, dan acara higienis siap saji di Majalengka & Ciayumajakuning.",
+          url: `${site}/prasmanan/`,
           hasMenuItem: DAFTAR_LAYANAN_LAIN.map((item) => ({
             "@type": "MenuItem",
             name: item.nama,
             description: `${item.deskripsi} Fasilitas: ${item.fasilitas.join(', ')}.`,
-            image: resolveAbsoluteUrl(item.foto, site)
+            image: resolveAbsoluteUrl(item.foto, site),
+            url: `${site}/prasmanan/`,
+            offers: {
+              "@type": "Offer",
+              price: 45000,
+              priceCurrency: "IDR",
+              availability: "https://schema.org/InStock",
+              validFrom,
+              priceValidUntil,
+              eligibleQuantity: {
+                "@type": "QuantitativeValue",
+                minValue: 50,
+                unitText: "Pax",
+              },
+            },
           }))
+        },
+        {
+          "@type": "MenuSection",
+          name: "Nasi Tumpeng & Liwetan Syukuran",
+          description: "Sajian nasi tumpeng kuning tampah hias dan bancakan liwetan Sunda khas Majalengka untuk syukuran, peresmian kantor, dan selamatan.",
+          url: `${site}/prasmanan/#tumpeng`,
+          hasMenuItem: [
+            {
+              "@type": "MenuItem",
+              name: "Nasi Tumpeng Hias & Bancakan Liwetan",
+              description: "Nasi tumpeng kuning komplit lauk tradisional (ayam kampung, sambal goreng, urap, perkedel) serta paket liwetan daun pisang siap saji.",
+              image: `${site}/images/layanan/wedding-catering.webp`,
+              url: `${site}/prasmanan/#tumpeng`,
+            },
+          ],
         }
       ]
     }
@@ -335,7 +422,7 @@ export function generateProductSchema(paket: Paket, siteUrl: string = DEFAULT_SI
     "@context": "https://schema.org",
     "@type": "Product",
     "@id": `${site}/paket/${paket.slug}/#product`,
-    name: `${formatNamaPaket(paket.nama)} — Dzanis Catering`,
+    name: `Nasi Kotak ${formatNamaPaket(paket.nama)} — Dzanis Catering Majalengka`,
     image: [resolveAbsoluteUrl(paket.foto, site)],
     description: paket.deskripsiLengkap || paket.deskripsiSingkat,
     sku: paket.id,
@@ -364,7 +451,7 @@ export function generateProductSchema(paket: Paket, siteUrl: string = DEFAULT_SI
         "@type": "Organization",
         "@id": `${site}/#organization`,
         name: company.name,
-        url: site
+        url: `${site}/`
       }
     }
   };
@@ -383,6 +470,7 @@ export function generateSnackBoxProductSchema(siteUrl: string = DEFAULT_SITE_URL
     "@id": `${site}/rakit-snack-box/#product`,
     name: "Snack Box Custom — Dzanis Catering Majalengka",
     image: [
+      `${site}/images/menu/og-snack-box.webp`,
       `${site}/images/menu/snack-kue-sus.webp`,
       `${site}/images/menu/snack-jajan-pasar.webp`,
       `${site}/images/menu/snack-puding-buah.webp`,
@@ -414,8 +502,85 @@ export function generateSnackBoxProductSchema(siteUrl: string = DEFAULT_SITE_URL
         "@type": "Organization",
         "@id": `${site}/#organization`,
         name: company.name,
-        url: site,
+        url: `${site}/`,
       },
+    },
+  };
+}
+
+/**
+ * Menghasilkan JSON-LD schema Service khusus halaman Catering Prasmanan & Tumpeng (/prasmanan/).
+ */
+export function generatePrasmananServiceSchema(siteUrl: string = DEFAULT_SITE_URL) {
+  const site = siteUrl.replace(/\/$/, '');
+  const { validFrom, priceValidUntil } = getOfferValidityDates();
+
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "@id": `${site}/prasmanan/#service`,
+    name: "Catering Prasmanan, Nasi Tumpeng & Liwetan Majalengka — Dzanis Catering",
+    serviceType: "Jasa Catering Prasmanan & Tumpeng Acara",
+    url: `${site}/prasmanan/`,
+    image: [
+      `${site}/images/layanan/prasmanan-kantor.webp`,
+      `${site}/images/layanan/prasmanan-kantor-2.webp`,
+      `${site}/images/layanan/wedding-catering.webp`,
+    ],
+    description:
+      "Layanan catering prasmanan kantor, rapat dinas, resepsi pernikahan, syukuran keluarga, nasi tumpeng kuning, dan bancakan liwetan higienis bersertifikat Halal BPJPH & SLHS di Kabupaten Majalengka serta seluruh Ciayumajakuning.",
+    provider: {
+      "@type": "FoodEstablishment",
+      "@id": `${site}/#organization`,
+      name: company.name,
+      url: `${site}/`,
+    },
+    areaServed: [
+      { "@type": "AdministrativeArea", name: "Kabupaten Majalengka" },
+      { "@type": "AdministrativeArea", name: "Majalengka" },
+      { "@type": "AdministrativeArea", name: "Kota Cirebon" },
+      { "@type": "AdministrativeArea", name: "Kabupaten Cirebon" },
+      { "@type": "AdministrativeArea", name: "Kabupaten Indramayu" },
+      { "@type": "AdministrativeArea", name: "Kabupaten Kuningan" },
+      { "@type": "AdministrativeArea", name: "Ciayumajakuning" },
+    ],
+    offers: {
+      "@type": "Offer",
+      url: `${site}/prasmanan/`,
+      price: 45000,
+      priceCurrency: "IDR",
+      validFrom,
+      priceValidUntil,
+      availability: "https://schema.org/InStock",
+      eligibleQuantity: {
+        "@type": "QuantitativeValue",
+        minValue: 50,
+        unitText: "Pax",
+      },
+    },
+  };
+}
+
+/**
+ * Menghasilkan JSON-LD schema AboutPage untuk halaman Sertifikat & Legalitas Resmi (/sertifikat/).
+ */
+export function generateCertificatePageSchema(siteUrl: string = DEFAULT_SITE_URL) {
+  const site = siteUrl.replace(/\/$/, '');
+
+  return {
+    "@context": "https://schema.org",
+    "@type": "AboutPage",
+    "@id": `${site}/sertifikat/#webpage`,
+    url: `${site}/sertifikat/`,
+    name: "Sertifikat Halal & SLHS Resmi | Dzanis Catering Majalengka",
+    description:
+      "Verifikasi resmi keamanan pangan Dzanis Catering Majalengka & Ciayumajakuning: Sertifikat Halal BPJPH Kemenag RI, SLHS Dinas Kesehatan Kabupaten Majalengka, dan NIB OSS-RBA KBLI 56210 aktif.",
+    inLanguage: "id-ID",
+    about: {
+      "@id": `${site}/#organization`,
+    },
+    mainEntity: {
+      "@id": `${site}/#organization`,
     },
   };
 }

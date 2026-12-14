@@ -12,9 +12,9 @@ const kolomMenu = [
     href: `${prefix}#paket`,
   },
   {
-    label: "Paket Snack Box",
-    ariaLabel: "Pilihan Paket Snack Box Acara",
-    href: `${prefix}#snack`,
+    label: "Prasmanan & Nasi Tumpeng",
+    ariaLabel: "Layanan Catering Prasmanan & Tumpeng Majalengka",
+    href: "/prasmanan/",
   },
   {
     label: "Rakit Snack Box (Custom)",
@@ -22,9 +22,9 @@ const kolomMenu = [
     href: "/rakit-snack-box/",
   },
   {
-    label: "Layanan Prasmanan Kantor",
-    ariaLabel: "Layanan Katering Prasmanan Kantor",
-    href: `${prefix}#layanan`,
+    label: "Paket Snack Box Acara",
+    ariaLabel: "Pilihan Paket Snack Box Acara",
+    href: `${prefix}#snack`,
   },
 ];
 
@@ -41,7 +41,7 @@ const kolomInformasi = [
   },
   {
     label: "Area Pengantaran",
-    ariaLabel: "Area Pengantaran Katering Ciayumajakuning",
+    ariaLabel: "Area Pengantaran Katering Majalengka & Ciayumajakuning",
     href: `${prefix}#faq`,
   },
   {
@@ -52,16 +52,16 @@ const kolomInformasi = [
 ];
 
 const judulKolom =
-  "font-heading text-[15px] font-semibold uppercase tracking-[0.06em] text-accent-400";
+  "font-heading text-[14px] lg:text-[15px] font-semibold uppercase tracking-[0.06em] text-accent-400";
 const tautanKolom =
-  "text-[15px] text-neutral-300 no-underline transition-colors hover:text-bg";
+  "text-[14px] lg:text-[15px] text-neutral-300 no-underline transition-colors hover:text-bg leading-snug";
 ---
 
 <footer class="bg-neutral-900 text-bg">
   <div class="mx-auto flex max-w-[1280px] flex-col gap-[var(--space-6)] px-[var(--space-4)] py-[var(--space-8)] lg:gap-12 lg:px-14 lg:pt-16 lg:pb-10">
-    <div class="flex flex-col gap-[var(--space-6)] lg:grid lg:grid-cols-[1.4fr_1fr_1fr_1.3fr] lg:gap-10">
+    <div class="grid grid-cols-2 gap-x-5 gap-y-7 lg:grid-cols-[1.4fr_1fr_1fr_1.3fr] lg:gap-10">
       <!-- Kolom 1 — Identitas -->
-      <div class="flex flex-col gap-[var(--space-4)] lg:gap-4">
+      <div class="col-span-2 lg:col-span-1 flex flex-col gap-[var(--space-4)] lg:gap-4 min-w-0">
         <div class="flex items-center gap-[var(--space-3)]">
           <span class="flex size-[52px] shrink-0 items-center justify-center rounded-full bg-bg lg:size-[46px]">
             <img
@@ -72,7 +72,7 @@ const tautanKolom =
               class="size-11 rounded-full object-contain lg:size-[38px]"
             />
           </span>
-          <div>
+          <div class="min-w-0">
             <div class="font-heading text-[20px] font-semibold lg:text-[22px] lg:tracking-[0.02em] lg:uppercase">
               {company.name}
             </div>
@@ -86,12 +86,12 @@ const tautanKolom =
         </p>
       </div>
 
-      <!-- Kolom 2 — Menu -->
+      <!-- Kolom 2 — Menu (Terlihat di Mobile & Desktop untuk Mobile-First Indexing) -->
       <nav
         aria-label="Menu Layanan Katering"
-        class="hidden flex-col gap-[var(--space-3)] lg:flex"
+        class="col-span-1 flex flex-col gap-2.5 lg:gap-[var(--space-3)] min-w-0"
       >
-        <h2 class={judulKolom}>Menu</h2>
+        <h2 class={judulKolom}>Layanan</h2>
         {kolomMenu.map((t) => (
           <a href={t.href} aria-label={t.ariaLabel} class={tautanKolom}>
             {t.label}
@@ -99,10 +99,10 @@ const tautanKolom =
         ))}
       </nav>
 
-      <!-- Kolom 3 — Informasi -->
+      <!-- Kolom 3 — Informasi (Terlihat di Mobile & Desktop untuk Mobile-First Indexing) -->
       <nav
         aria-label="Informasi Pemesanan"
-        class="hidden flex-col gap-[var(--space-3)] lg:flex"
+        class="col-span-1 flex flex-col gap-2.5 lg:gap-[var(--space-3)] min-w-0"
       >
         <h2 class={judulKolom}>Informasi</h2>
         {kolomInformasi.map((t) => (
@@ -113,7 +113,7 @@ const tautanKolom =
       </nav>
 
       <!-- Kolom 4 — Kontak Langsung -->
-      <div class="flex flex-col gap-[var(--space-6)] lg:gap-3.5">
+      <div class="col-span-2 lg:col-span-1 flex flex-col gap-[var(--space-4)] lg:gap-3.5 min-w-0">
         <h2 class={`hidden lg:block ${judulKolom}`}>Pesan langsung</h2>
         <div class="flex flex-col gap-[var(--space-1)] lg:contents">
           <span class="text-[14px] text-neutral-400 lg:hidden">

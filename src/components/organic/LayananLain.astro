@@ -90,7 +90,7 @@ const waUrl = buildServiceInquiryUrl(
         <!-- Detail Fasilitas vs Menu Populer -->
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 text-sm mb-8">
           <div>
-            <h4 class="text-xs font-bold uppercase tracking-wider text-stone-900 mb-3">Fasilitas Termasuk:</h4>
+            <h3 class="text-xs font-bold uppercase tracking-wider text-stone-900 mb-3">Fasilitas Termasuk:</h3>
             <ul class="space-y-2.5 text-stone-600">
               {data.fasilitas.map((f) => (
                 <li class="flex items-start gap-2">
@@ -102,7 +102,7 @@ const waUrl = buildServiceInquiryUrl(
           </div>
 
           <div>
-            <h4 class="text-xs font-bold uppercase tracking-wider text-stone-900 mb-3">Pilihan Menu Favorit:</h4>
+            <h3 class="text-xs font-bold uppercase tracking-wider text-stone-900 mb-3">Pilihan Menu Favorit:</h3>
             <ul class="space-y-2 text-stone-600">
               {data.menuPopuler.map((m) => (
                 <li class="flex items-center gap-2">
@@ -118,8 +118,8 @@ const waUrl = buildServiceInquiryUrl(
         </div>
       </div>
 
-      <!-- Single Solid CTA WhatsApp Button -->
-      <div>
+      <!-- CTA Actions: WhatsApp + Detail Halaman Prasmanan & Tumpeng -->
+      <div class="flex flex-col gap-3">
         <a 
           href={waUrl}
           target="_blank" 
@@ -130,9 +130,55 @@ const waUrl = buildServiceInquiryUrl(
           <svg class="w-5 h-5 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/></svg>
           <span>KONSULTASI PRASMANAN VIA WHATSAPP</span>
         </a>
+        <a
+          href="/prasmanan/"
+          class="w-full inline-flex min-h-[44px] items-center justify-center gap-1.5 px-5 py-3 rounded-2xl border border-stone-300 bg-stone-50/70 hover:bg-stone-100 text-stone-800 font-semibold text-xs sm:text-sm transition-colors touch-manipulation"
+        >
+          <span>Lihat Detail Paket Prasmanan, Nasi Tumpeng &amp; Liwetan</span>
+          <span aria-hidden="true">&rarr;</span>
+        </a>
       </div>
 
     </div>
 
+  </div>
+
+  <!-- 3. Sub-Seksi Tumpeng, Liwetan & Katering Harian Instansi (Menutup Celah Keyword Meta/Schema) -->
+  <div class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
+    <div class="rounded-2xl border border-stone-200/90 bg-surface/50 p-5 sm:p-6 flex flex-col justify-between gap-3">
+      <div>
+        <span class="inline-block rounded-full bg-accent-200/70 text-accent-900 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider mb-2">
+          Syukuran &amp; Peresmian
+        </span>
+        <h3 class="font-heading text-lg sm:text-xl font-bold text-stone-900">
+          Nasi Tumpeng Hias &amp; Bancakan Liwetan Majalengka
+        </h3>
+        <p class="mt-1.5 text-sm text-stone-700 leading-relaxed">
+          Sedia nasi tumpeng kuning tampah hias komplit (ayam kampung, sambal goreng, urap sayur, perkedel, telur balado) serta paket liwetan Sunda untuk selamatan rumah, ulang tahun, dan peresmian kantor di Majalengka &amp; Ciayumajakuning.
+        </p>
+      </div>
+      <a href="/prasmanan/#tumpeng" class="inline-flex min-h-[44px] items-center gap-1.5 text-xs sm:text-sm font-bold text-accent-700 hover:underline touch-manipulation self-start">
+        <span>Info Paket Tumpeng &amp; Liwetan</span>
+        <span aria-hidden="true">&rarr;</span>
+      </a>
+    </div>
+
+    <div class="rounded-2xl border border-stone-200/90 bg-surface/50 p-5 sm:p-6 flex flex-col justify-between gap-3">
+      <div>
+        <span class="inline-block rounded-full bg-accent-2-200 text-accent-2-900 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider mb-2">
+          B2B, Pabrik &amp; Instansi
+        </span>
+        <h3 class="font-heading text-lg sm:text-xl font-bold text-stone-900">
+          Katering Harian Kantor &amp; Konsumsi Dinas Resmi
+        </h3>
+        <p class="mt-1.5 text-sm text-stone-700 leading-relaxed">
+          Melayani kontrak katering makan harian karyawan maupun jamuan rapat dinas di kawasan Majalengka, Kertajati (BIJB), Jatiwangi, dan Kadipaten. Didukung Sertifikat Halal BPJPH, SLHS Dinkes, SPK, serta Faktur Pajak resmi.
+        </p>
+      </div>
+      <a href="/sertifikat/" class="inline-flex min-h-[44px] items-center gap-1.5 text-xs sm:text-sm font-bold text-accent-700 hover:underline touch-manipulation self-start">
+        <span>Cek Sertifikat Halal, SLHS &amp; Legalitas SPK</span>
+        <span aria-hidden="true">&rarr;</span>
+      </a>
+    </div>
   </div>
 </section>

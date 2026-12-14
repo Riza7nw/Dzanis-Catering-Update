@@ -9,7 +9,7 @@ import CertVerificationGuide from '../components/sertifikat/CertVerificationGuid
 import CertB2BProcurementCta from '../components/sertifikat/CertB2BProcurementCta.astro';
 import CertLightboxModal from '../components/sertifikat/CertLightboxModal.astro';
 import { getShowcaseCertificates, getLegalDocuments } from '../services/api/certService';
-import { generateBreadcrumbSchema } from '../utils/schema';
+import { generateBreadcrumbSchema, generateCertificatePageSchema } from '../utils/schema';
 
 const publicApiUrl = import.meta.env.PUBLIC_API_URL || '';
 const enableLiveSync = import.meta.env.PUBLIC_ENABLE_LIVE_BACKEND_SYNC === 'true';
@@ -18,6 +18,7 @@ const [showcaseCerts, legalDocs] = await Promise.all([
   getLegalDocuments(),
 ]);
 
+const certPageSchema = generateCertificatePageSchema();
 const breadcrumbSchema = generateBreadcrumbSchema([
   { name: 'Beranda', item: '/' },
   { name: 'Sertifikat & Legalitas Resmi', item: '/sertifikat/' },
@@ -27,7 +28,11 @@ const breadcrumbSchema = generateBreadcrumbSchema([
 <BaseLayout 
   title="Sertifikat Halal & SLHS Resmi | Dzanis Catering Majalengka"
   description="Verifikasi resmi keamanan pangan Dzanis Catering Majalengka & Ciayumajakuning: Sertifikat Halal BPJPH, SLHS Dinkes Majalengka, dan NIB OSS-RBA aktif."
-  schema={breadcrumbSchema}
+  image="/images/brand/og-sertifikat.webp"
+  imageWidth={1200}
+  imageHeight={630}
+  imageAlt="Sertifikat Halal BPJPH, SLHS Dinkes Majalengka & Legalitas NIB Dzanis Catering"
+  schema={[certPageSchema, breadcrumbSchema]}
 >
   <Navbar />
 
