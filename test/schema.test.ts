@@ -142,11 +142,9 @@ test('generateProductSchema preserves external https image URLs without double-o
 });
 
 test('SEO asset & built output hygiene: lightweight vector favicon, trailing-slash canonicals, and /prasmanan/ in sitemap', () => {
-  const faviconPath = path.resolve('public/favicon.svg');
-  const faviconSize = fs.statSync(faviconPath).size;
-  assert.ok(faviconSize < 5000, `favicon.svg must be < 5KB pure vector SVG, got ${faviconSize} bytes`);
-  const faviconSvg = fs.readFileSync(faviconPath, 'utf8');
-  assert.doesNotMatch(faviconSvg, /data:image\/png;base64/i, 'favicon.svg must not embed heavy base64 raster');
+  assert.ok(fs.existsSync(path.resolve('public/favicon.ico')), 'favicon.ico (real logo) must exist');
+  assert.ok(fs.existsSync(path.resolve('public/favicon-48x48.png')), 'favicon-48x48.png (real logo) must exist');
+  assert.ok(!fs.existsSync(path.resolve('public/favicon.svg')), 'no invented SVG favicon that overrides the real logo');
 
   const distDir = path.resolve('dist');
   if (fs.existsSync(distDir)) {
